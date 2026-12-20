@@ -1,0 +1,38 @@
+{
+  "consumer": "order-service",
+  "provider": "customer",
+  "interactions": [
+    {
+      "description": "an existing customer is requested",
+      "request": {
+        "method": "GET",
+        "path": "/customers/1"
+      },
+      "response": {
+        "status": 200,
+        "types": {
+          "id": "integer"
+        },
+        "example": {
+          "id": 1
+        }
+      }
+    },
+    {
+      "description": "an unknown customer is requested",
+      "request": {
+        "method": "GET",
+        "path": "/customers/999999"
+      },
+      "response": {
+        "status": 404,
+        "types": {
+          "error": "string"
+        },
+        "example": {
+          "error": "not found"
+        }
+      }
+    }
+  ]
+}

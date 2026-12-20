@@ -1,0 +1,40 @@
+{
+  "consumer": "order-service",
+  "provider": "catalog",
+  "interactions": [
+    {
+      "description": "an existing product is requested",
+      "request": {
+        "method": "GET",
+        "path": "/products/1"
+      },
+      "response": {
+        "status": 200,
+        "types": {
+          "id": "integer",
+          "price": "number"
+        },
+        "example": {
+          "id": 1,
+          "price": 49.9
+        }
+      }
+    },
+    {
+      "description": "an unknown product is requested",
+      "request": {
+        "method": "GET",
+        "path": "/products/999999"
+      },
+      "response": {
+        "status": 404,
+        "types": {
+          "error": "string"
+        },
+        "example": {
+          "error": "not found"
+        }
+      }
+    }
+  ]
+}

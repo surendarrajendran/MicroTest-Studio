@@ -1,0 +1,3 @@
+import {execute,OUT} from './runner.mjs';import fs from 'node:fs';let full=await execute({fault:'F3-02'}),selected=await execute({fault:'F3-02',affected:['order']});const summarize=r=>({id:r.id,decision:r.decision,tests:r.tests.length,failed:r.tests.filter(t=>t.status==='failed').length});const rec={declaredChange:'order',unrelatedFault:'F3-02',full:summarize(full),selected:summarize(selected)};fs.writeFileSync(OUT+'/out-of-scope.json',JSON.stringify(rec,null,2));console.log(rec);
+
+if(!(full.reportOk&&selected.reportOk&&rec.full.tests===50&&rec.full.failed>0&&rec.selected.tests===25&&rec.selected.failed===0&&selected.decision==='FAULT NOT OBSERVED'))process.exitCode=1;
