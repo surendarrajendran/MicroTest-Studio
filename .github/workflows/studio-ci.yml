@@ -1,0 +1,31 @@
+name: Studio validation
+on:
+  workflow_dispatch:
+  push:
+    paths: ['studio/**', 'package*.json', '.github/workflows/studio-ci.yml']
+  pull_request:
+    paths: ['studio/**', 'package*.json', '.github/workflows/studio-ci.yml']
+jobs:
+  prototype:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run studio:test
+      - run: npm run studio:external
+      - run: npm run studio:external-evolution
+      - run: npm run studio:release-validation
+      - run: npm run studio:evaluate
+      - run: npm run studio:control
+      - run: npm run studio:release
+      - run: npm run studio:research -- integrity
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: studio-evidence
+          path: studio-results/
