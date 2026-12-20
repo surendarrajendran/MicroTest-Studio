@@ -1,0 +1,1 @@
+participant,session_date,suite_id,order_in_session,start_time,end_time,paused_minutes,active_minutes,failing_tests_before,tests_passing_after,files_changed,lines_changed,coverage_preserved_yes_no,editor_and_tools,known_solution_beforehand_yes_no,comments

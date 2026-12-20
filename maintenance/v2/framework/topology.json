@@ -1,0 +1,7 @@
+{
+  "consumer": { "name": "order", "method": "POST", "path": "/orders", "body": { "customerId": 1, "productId": 1, "qty": 2, "currency": "EUR" } },
+  "dependencies": [ { "name": "catalog", "proxy": "catalog" }, { "name": "customer", "proxy": "customer" } ],
+  "latencyMs": 1500,
+  "degradedStatus": 503,
+  "responseBoundMs": 1000
+}

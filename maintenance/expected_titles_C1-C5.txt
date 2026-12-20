@@ -1,0 +1,56 @@
+[api] catalog GET /products :: success 200 conforms to schema
+[api] catalog GET /products/{id} :: success 200 conforms to schema
+[api] catalog GET /products/{id} :: unknown id
+[api] catalog POST /products :: empty name
+[api] catalog POST /products :: empty sku
+[api] catalog POST /products :: omit name
+[api] catalog POST /products :: omit sku
+[api] catalog POST /products :: omit stock
+[api] catalog POST /products :: omit unitPrice
+[api] catalog POST /products :: stock = -1
+[api] catalog POST /products :: stock = -1000
+[api] catalog POST /products :: success 201 conforms to schema
+[api] catalog POST /products :: unitPrice = -1000
+[api] catalog POST /products :: unitPrice = 0
+[api] catalog POST /products :: wrong type name
+[api] catalog POST /products :: wrong type sku
+[api] catalog POST /products :: wrong type stock
+[api] catalog POST /products :: wrong type unitPrice
+[api] customer GET /clients :: success 200 conforms to schema
+[api] customer GET /clients/{id} :: success 200 conforms to schema
+[api] customer GET /clients/{id} :: unknown id
+[api] customer POST /clients :: empty name
+[api] customer POST /clients :: omit email
+[api] customer POST /clients :: omit name
+[api] customer POST /clients :: pattern email
+[api] customer POST /clients :: success 201 conforms to schema
+[api] customer POST /clients :: wrong type email
+[api] customer POST /clients :: wrong type name
+[api] order GET /orders :: success 200 conforms to schema
+[api] order GET /orders/{id} :: success 200 conforms to schema
+[api] order GET /orders/{id} :: unknown id
+[api] order POST /orders :: enum currency
+[api] order POST /orders :: omit currency
+[api] order POST /orders :: omit customerId
+[api] order POST /orders :: omit productId
+[api] order POST /orders :: omit qty
+[api] order POST /orders :: qty = -999
+[api] order POST /orders :: qty = 0
+[api] order POST /orders :: success 201 conforms to schema
+[api] order POST /orders :: unknown customer reference
+[api] order POST /orders :: unknown product reference
+[api] order POST /orders :: wrong type currency
+[api] order POST /orders :: wrong type customerId
+[api] order POST /orders :: wrong type productId
+[api] order POST /orders :: wrong type qty
+[business] order POST /orders :: total equals unit price times quantity
+[contract] catalog GET /products/1 :: consumer expectation "an existing product is requested"
+[contract] catalog GET /products/999999 :: consumer expectation "an unknown product is requested"
+[contract] consumer :: dependency client against catalog mock
+[contract] consumer :: dependency client against customer mock
+[contract] customer GET /clients/1 :: consumer expectation "an existing customer is requested"
+[contract] customer GET /clients/999999 :: consumer expectation "an unknown customer is requested"
+[resilience] order POST /orders :: catalog latency 1500 ms
+[resilience] order POST /orders :: catalog outage
+[resilience] order POST /orders :: customer latency 1500 ms
+[resilience] order POST /orders :: customer outage

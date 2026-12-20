@@ -1,0 +1,60 @@
+{
+  "recorded_utc": "2026-12-13T22:23:35.406Z",
+  "label": "sandbox-draft3",
+  "os": "Linux 6.18.44-fc-v1607 x64",
+  "platform": "linux",
+  "cpus": 1,
+  "memory_mb": 3992,
+  "node": "v22.23.5",
+  "npm": "10.9.9",
+  "python": "Python 3.12.3",
+  "git": "git version 2.43.0",
+  "packages": [
+    {
+      "name": "@playwright/test",
+      "version": "0.0.0-local-shim",
+      "path": "/home/claude/d3/work/repo/node_modules/@playwright/test/package.json",
+      "realpath": "/home/claude/d3/work/repo/node_modules/@playwright/test/package.json",
+      "installed_in_project_node_modules": true,
+      "shim": true
+    },
+    {
+      "name": "playwright",
+      "version": "1.63.0",
+      "path": "/opt/npm-tools/node_modules/playwright/package.json",
+      "realpath": "/opt/npm-tools/node_modules/playwright/package.json",
+      "installed_in_project_node_modules": false,
+      "shim": false
+    },
+    {
+      "name": "playwright-core",
+      "version": "1.63.0",
+      "path": "/opt/npm-tools/node_modules/playwright-core/package.json",
+      "realpath": "/opt/npm-tools/node_modules/playwright-core/package.json",
+      "installed_in_project_node_modules": false,
+      "shim": false
+    },
+    {
+      "name": "ajv",
+      "version": "6.15.0",
+      "path": "/opt/npm-tools/node_modules/ajv/package.json",
+      "realpath": "/opt/npm-tools/node_modules/ajv/package.json",
+      "installed_in_project_node_modules": false,
+      "shim": false
+    },
+    {
+      "name": "typescript",
+      "version": "6.0.3",
+      "path": "/opt/npm-tools/node_modules/typescript/package.json",
+      "realpath": "/opt/npm-tools/node_modules/typescript/package.json",
+      "installed_in_project_node_modules": false,
+      "shim": false
+    },
+    {
+      "name": "cross-env",
+      "error": "Cannot find module 'cross-env/package.json'"
+    }
+  ],
+  "lockfile_present": false,
+  "note": "WARNING: a shim resolves @playwright/test; this is not a normal published installation"
+}

@@ -1,0 +1,2 @@
+{ "note": "Deliberately under-specified description of GET /products/{id}: the schema requires only 'id' and does not constrain 'price'. Used ONLY for the exploratory contract demonstration; not part of the 30-fault experiment.",
+  "schema": { "type": "object", "required": ["id"], "properties": { "id": { "type": "integer" } } } }
