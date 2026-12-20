@@ -1,0 +1,7 @@
+.git
+node_modules
+studio-results
+results
+results_audited
+test-results
+playwright-report

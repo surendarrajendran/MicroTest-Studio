@@ -1,0 +1,6 @@
+# Python packages that the analysis scripts and tests ACTUALLY import (checked by reading the imports).
+# Versions are those that were installed and tested in the AI sandbox (Python 3.12.3). They have NOT been installed from PyPI by this project:
+# if pip cannot find a pinned version on your machine, install the closest one, run `npm run test:stats` and report the versions.
+matplotlib==3.11.2
+numpy==2.5.4
+scipy==1.18.1

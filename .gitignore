@@ -1,0 +1,13 @@
+node_modules/
+test-results/
+playwright-report/
+pacts_v3/
+pacts_v3.stale/
+
+studio-results/
+
+# local experiments and personal evidence: do not publish unintentionally
+studio-evidence/
+results_audited/E3-student-01/
+*.pyc
+__pycache__/

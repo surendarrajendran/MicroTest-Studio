@@ -1,0 +1,49 @@
+{
+  "name": "ms-testing-framework",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Specification-driven API, contract and resilience testing for microservices with Playwright Test",
+  "scripts": {
+    "system": "node benchmark/launcher.mjs",
+    "verify:env": "node scripts/verify-env.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test:unit": "cross-env SUITE=unit playwright test",
+    "test:stats": "node scripts/py.mjs -m unittest tests_py.test_stats tests_py.test_analysis_pipeline -v",
+    "test:baseline": "cross-env SUITE=baseline playwright test",
+    "test:framework": "cross-env SUITE=framework playwright test",
+    "test:baselineB": "cross-env SUITE=baselineB playwright test",
+    "test:framework_v2": "cross-env SUITE=framework_v2 playwright test",
+    "test:framework_v3": "cross-env SUITE=framework_v3 playwright test",
+    "experiment:E1": "node experiment/run_audited.mjs --suites framework:framework,baseline:baseline",
+    "experiment:E2": "node experiment/run_audited.mjs --suites framework_v2:framework_v2,baselineB:baselineB",
+    "experiment:E3": "node experiment/run_audited.mjs --suites framework_v3:framework_v3,baselineB:baselineB",
+    "analyze:E1": "node scripts/py.mjs analysis/analyze_audited.py --framework framework --baseline baseline --label-framework \"Framework v1\" --label-baseline \"Baseline A\"",
+    "analyze:E2": "node scripts/py.mjs analysis/analyze_audited.py --framework framework_v2 --baseline baselineB --label-framework \"Framework v2\" --label-baseline \"Baseline B\"",
+    "analyze:E3": "node scripts/py.mjs analysis/analyze_audited.py --framework framework_v3 --baseline baselineB --label-framework \"Framework v3\" --label-baseline \"Baseline B\"",
+    "evidence:matrix": "node scripts/py.mjs analysis/build_evidence_matrix.py",
+    "charts": "node scripts/py.mjs analysis/make_charts.py",
+    "maintenance:gate": "node experiment/maintenance_gate.mjs",
+    "maintenance:mer": "node scripts/py.mjs analysis/mer.py",
+    "studio": "node studio/server.mjs",
+    "studio:test": "node --test studio/tests/engine.test.mjs studio/tests/research.test.mjs",
+    "studio:evaluate": "node studio/evaluate.mjs",
+    "studio:external": "node studio/validate-external.mjs",
+    "studio:control": "node studio/control.mjs",
+    "studio:release": "node studio/release-check.mjs",
+    "studio:release-validation": "node studio/validate-release.mjs",
+    "studio:external-evolution": "node studio/validate-external-evolution.mjs",
+    "studio:research": "node studio/research-cli.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0",
+    "@types/node": "*",
+    "ajv": ">=6.12.6 <9",
+    "cross-env": "^7.0.3",
+    "json-server": "0.17.4",
+    "typescript": "*"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "_notes": "The original archive used provisional ranges. The included lockfile pins the dependencies resolved and tested for Studio. Use npm ci."
+}
